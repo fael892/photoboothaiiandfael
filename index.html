@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131b">
+  <title>FRAME — Online Photobooth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">F</span><span>FRAME<span class="brand-dot">.</span></span></a>
+    <nav><a href="#studio">Studio</a><a href="#how">Cara kerja</a></nav>
+    <button class="btn btn-small btn-ghost" id="helpBtn">Panduan</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> YOUR MOMENTS, IN ONE FRAME</div>
+      <h1>Jarak boleh jauh.<br><span>Foto tetap bersama.</span></h1>
+      <p class="hero-copy">Buat sesi photobooth sederhana bersama teman, ambil foto dari kamera, pilih suasana, lalu simpan hasilnya.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#studio">Mulai photobooth <span>↗</span></a>
+        <button class="btn btn-ghost" id="howBtn">Lihat cara kerja</button>
+      </div>
+      <div class="hero-note"><span>✦</span> Gratis untuk dicoba · Foto diproses di perangkatmu</div>
+    </section>
+
+    <section class="studio-section" id="studio">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE PHOTO STUDIO</div><h2>Studio <span>kecilmu.</span></h2></div>
+        <div class="step-indicator"><span class="step-active">01</span> / 03 <span class="step-line"></span> Capture</div>
+      </div>
+
+      <div class="studio-grid">
+        <aside class="control-panel panel">
+          <div class="panel-title"><span class="number">01</span><div><b>Atur sesi</b><small>Siapkan photobooth-mu</small></div></div>
+          <label class="field-label" for="mode">Mode foto</label>
+          <select id="mode"><option value="solo">Sendiri</option><option value="duo">Berdua (pratinjau)</option><option value="group">Grup (pratinjau)</option></select>
+          <div class="room-box" id="roomBox" hidden>
+            <div class="room-head"><span>KODE ROOM DEMO</span><span class="demo-tag">SIMULASI</span></div>
+            <div class="room-code"><strong id="roomCode">----</strong><button id="copyRoom" aria-label="Salin kode">Salin</button></div>
+            <p>Room lintas perangkat memerlukan layanan signaling. Mode ini hanya pratinjau tampilan.</p>
+          </div>
+
+          <div class="panel-divider"></div>
+          <div class="panel-title compact"><span class="number">02</span><div><b>Suasana latar</b><small>Pilih warna studio</small></div></div>
+          <div class="background-options">
+            <button class="swatch active" data-bg="cream"><i class="bg-cream"></i><span>Warm</span></button>
+            <button class="swatch" data-bg="lavender"><i class="bg-lavender"></i><span>Lavender</span></button>
+            <button class="swatch" data-bg="blue"><i class="bg-blue"></i><span>Sky</span></button>
+            <button class="swatch" data-bg="pink"><i class="bg-pink"></i><span>Blush</span></button>
+            <button class="swatch" data-bg="dark"><i class="bg-dark"></i><span>Midnight</span></button>
+          </div>
+          <div class="panel-divider"></div>
+          <div class="panel-title compact"><span class="number">03</span><div><b>Pengaturan kamera</b><small>Atur sebelum mengambil foto</small></div></div>
+          <label class="toggle-row"><span>Mirror kamera</span><input type="checkbox" id="mirror" checked><i></i></label>
+          <label class="field-label" for="timer">Hitung mundur</label>
+          <select id="timer"><option value="3">3 detik</option><option value="5" selected>5 detik</option><option value="10">10 detik</option><option value="0">Tanpa timer</option></select>
+          <button class="btn btn-primary full" id="startCamera">Aktifkan kamera <span>→</span></button>
+          <p class="privacy-note">Kamera hanya aktif setelah kamu memberi izin. Tidak ada unggahan otomatis.</p>
+        </aside>
+
+        <section class="preview-panel panel">
+          <div class="preview-top"><div><span class="live-dot"></span><b>LIVE PREVIEW</b></div><span id="cameraStatus">Kamera belum aktif</span></div>
+          <div class="camera-stage bg-cream" id="cameraStage">
+            <div class="stage-decoration decor-a"></div><div class="stage-decoration decor-b"></div>
+            <div class="camera-placeholder" id="placeholder">
+              <div class="camera-icon">⌁</div><b>Ruang fotomu menunggu</b><span>Aktifkan kamera untuk melihat pratinjau.</span>
+            </div>
+            <video id="video" autoplay playsinline muted></video>
+            <div class="countdown" id="countdown" hidden>5</div>
+            <div class="stage-label">FRAME STUDIO · 01</div>
+          </div>
+          <div class="camera-actions">
+            <button class="btn btn-ghost" id="switchCamera" disabled>↻ Balik kamera</button>
+            <button class="shutter" id="capture" disabled aria-label="Ambil foto"><span></span></button>
+            <button class="btn btn-ghost" id="stopCamera" disabled>Matikan kamera</button>
+          </div>
+          <div class="preview-hint">Posisikan wajah di tengah · Pastikan pencahayaan cukup</div>
+        </section>
+      </div>
+    </section>
+
+    <section class="result-section" id="resultSection" hidden>
+      <div class="section-heading"><div><div class="eyebrow">YOUR SNAPSHOT</div><h2>Hasil <span>jepretan.</span></h2></div><span class="result-badge">TERSIMPAN DI PERANGKAT</span></div>
+      <div class="result-grid">
+        <div class="result-frame" id="resultFrame"><canvas id="resultCanvas" width="900" height="1200"></canvas></div>
+        <div class="result-controls panel">
+          <div class="panel-title"><span class="number">04</span><div><b>Sentuhan akhir</b><small>Atur tampilan hasil foto</small></div></div>
+          <label class="field-label" for="layout">Layout foto</label>
+          <select id="layout"><option value="single">Satu foto</option><option value="strip">Photostrip</option></select>
+          <label class="field-label" for="caption">Tulisan pada foto</label>
+          <input id="caption" type="text" maxlength="32" placeholder="Contoh: Best day ever">
+          <label class="field-label" for="filter">Filter</label>
+          <select id="filter"><option value="none">Original</option><option value="warm">Warm</option><option value="mono">Monokrom</option><option value="soft">Soft</option></select>
+          <button class="btn btn-primary full" id="download">Unduh foto PNG ↓</button>
+          <button class="btn btn-ghost full" id="retake">Ambil ulang</button>
+          <p class="privacy-note">Foto dibuat di browser dan tidak dikirim ke server.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="eyebrow">SIMPLE BY DESIGN</div><h2>Tiga langkah.<br><span>Satu kenangan.</span></h2>
+      <div class="how-grid">
+        <article><span>01</span><div class="how-icon">◉</div><h3>Siapkan kamera</h3><p>Izinkan akses kamera dan pilih suasana latar yang kamu suka.</p></article>
+        <article><span>02</span><div class="how-icon">✳</div><h3>Ambil momen</h3><p>Atur timer, pose terbaikmu, lalu ambil foto.</p></article>
+        <article><span>03</span><div class="how-icon">↓</div><h3>Simpan hasilnya</h3><p>Tambahkan tulisan, pilih filter, dan unduh foto ke perangkat.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">F</span><span>FRAME<span class="brand-dot">.</span></span></a><span>Made for moments. <span id="year"></span></span><span>Foto tetap milikmu.</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="helpDialog"><div class="dialog-inner"><button class="dialog-close" id="closeHelp">×</button><div class="eyebrow">CATATAN PENGGUNAAN</div><h2>Selamat datang di FRAME.</h2><p>Versi ini adalah prototipe photobooth statis yang dapat di-host di GitHub Pages. Kamera, timer, pilihan latar studio, filter, teks, dan unduh foto berjalan di browser.</p><p><b>Catatan room:</b> fitur berdua/grup saat ini hanya tampilan simulasi. Koneksi kamera antarpengguna membutuhkan backend signaling (misalnya Supabase Realtime) dan konfigurasi STUN/TURN. GitHub Pages sendiri hanya meng-host file statis.</p><p><b>Privasi:</b> foto tidak diunggah. Akses kamera memerlukan HTTPS atau localhost.</p><button class="btn btn-primary full" id="okHelp">Mengerti</button></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
